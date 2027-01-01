@@ -1,0 +1,9 @@
+node_modules/
+qa/
+playwright-report/
+test-results/
+.env
+.env.*
+.DS_Store
+Thumbs.db
+*.log
