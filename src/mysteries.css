@@ -1,0 +1,227 @@
+/* These close-ups size themselves against the physical space inside the frame. */
+.my-ap {
+  width: 100%;
+  max-width: 680px;
+  margin: auto;
+  container: mystery / inline-size;
+  font: 16px/1.32 Georgia, "Times New Roman", serif;
+  color: #f6e6bd;
+  text-align: center;
+  --gilt: #e5bf7d;
+  --oiled: linear-gradient(120deg,#7e522a,#f1cb86 27%,#a5703d 55%,#d4a567 72%,#634020);
+}
+.my-ap *, .my-ap *::after, .my-ap *::before {box-sizing:border-box}
+.my-ap svg {display:block; max-width:none; max-height:none; width:100%; height:auto; pointer-events:none}
+.my-ap button {
+  appearance:none; min-width:0; min-height:0; max-width:none; max-height:none;
+  margin:0; padding:0; color:inherit; font:inherit; text-transform:none; letter-spacing:normal;
+  box-shadow:none; border:0; border-radius:0; background:none; cursor:pointer;
+  touch-action:manipulation; user-select:none; -webkit-tap-highlight-color:transparent;
+}
+.my-ap button:disabled {opacity:1; cursor:default; pointer-events:none}
+.my-ap button:focus-visible {outline:2px solid #fff0b6; outline-offset:2px; z-index:5}
+.my-shelf, .my-atlas, .my-chest, .my-fold {
+  border:1px solid #957345; border-radius:7px; position:relative; isolation:isolate;
+  box-shadow:inset 0 0 0 3px #171a16, inset 0 0 0 4px #ac824d77, inset 0 0 26px #060b09;
+  background:
+    repeating-linear-gradient(26deg,#fff1ce04 0 1px,transparent 1px 4px),
+    radial-gradient(ellipse at top,#254036,#142923 68%,#101b18);
+}
+.my-shelf {
+  display:flex; flex-flow:column; height:clamp(270px,55cqi,374px); padding:2.8% 4.5% 0;
+  background:
+    linear-gradient(90deg,#32190cdd,#b07436aa 1%,#2e180ce6 2.2%,#110d09 3.5%,transparent 7% 93%,#110d09 96.5%,#2e180ce6 97.8%,#b07436aa 99%,#32190cdd),
+    linear-gradient(#0f0b09 0%,transparent 30%,#0e0908a6),
+    repeating-linear-gradient(2deg,#341f16,#482e1f 2px,#28170e 6px,#472818 8px);
+}
+.my-volumes {display:flex; gap:.75%; align-items:end; height:86%; padding:0 3%; min-height:0}
+.my-ap .my-spine {
+  position:relative; flex:1; display:block; border-radius:10% 10% 6% 6% / 4%; border:1px solid #120d09;
+  background:
+    linear-gradient(90deg,#0c0808bf 0%,#f4cb9914 5%,#21140977 8%,#f5e3b420 15%,#fff2c40c 50%,#17090975 91%,#ecc68833 95%,#1b110d91),
+    repeating-linear-gradient(-23deg,#ffedde08 0 1px,transparent 1px 3px),
+    var(--leather);
+  box-shadow:inset 0 2px #f4d6a037, inset 0 -6px 9px #07060490, 4px -2px 8px #0b0807;
+  color:#f5dba4; text-shadow:0 1px 2px #160f08;
+  transition:transform .2s,filter .2s;
+}
+.my-spine::before,.my-spine::after {
+  content:""; position:absolute; inset:5% 3.5% auto; height:6.5%;
+  background:
+    linear-gradient(transparent,#100b0844 12%,#fff1b828 29%,#fffad422 43%,#25110688 67%,#100d0966 76%,transparent);
+  border-block:1px solid #e2bc77ad; box-shadow:inset 0 2px 0 #1b151655, inset 0 3px 0 #d9a95e75;
+}
+.my-spine::after {top:auto; bottom:27%; height:4%}
+.my-foil {
+  position:absolute; inset:15% 12% 42%; border:1px solid #dcb57a94; outline:1px solid #e7bf745e; outline-offset:2px;
+  display:flex; justify-content:center; align-items:center; flex-direction:column; gap:4%;
+  background:linear-gradient(#110b0628,#130e120b); font-size:clamp(11px,2.45cqi,17px);
+  font-variant:small-caps; letter-spacing:.045em;
+}
+.my-cameo {
+  width:72%; max-width:56px; aspect-ratio:1; display:grid; place-items:center;
+  color:#f8d18c; border:1px solid #dda55288; border-radius:50%;
+  background:radial-gradient(#171b1644,transparent); filter:drop-shadow(0 1px 1px #190c07);
+}
+.my-cameo .my-symbol {width:82%}
+.my-tooling {position:absolute; bottom:32.4%; left:17%; width:66%; color:#eac181ba}
+.my-seal {
+  position:absolute; left:50%; bottom:4.7%; transform:translateX(-50%);
+  display:grid; place-items:center; width:46%; max-width:52px; aspect-ratio:1; border-radius:50%;
+  color:#392314; border:1px solid #432710; box-shadow:0 3px 4px #080401ce, inset 0 1px 2px #ffe9ad;
+  background:var(--oiled); filter:brightness(.7);
+}
+.my-ap .my-spine:is(:hover,:focus-visible):enabled {filter:brightness(1.14)}
+.my-shelf:not(.my-unbound) .my-spine[aria-pressed=true] {
+  transform:translateY(-3%) scale(1.02); filter:brightness(1.24);
+  box-shadow:0 0 0 2px #ffe3a1,0 0 18px #dca45088;
+}
+.my-unbound .my-seal {
+  filter:brightness(1.24); box-shadow:0 3px 4px #080401ce,0 0 10px #ffdb7c99;
+}
+.my-unbound .my-seal.my-down {
+  filter:none; color:#ffe2a4; background:#153229; box-shadow:inset 0 3px 5px #060704,0 0 0 2px #c5965f;
+}
+.my-sill {
+  height:14%; margin-inline:-4.8%; border-radius:4px; display:grid; place-items:center;
+  background:linear-gradient(#b88650,#5e3019 7%,#2d1a10 14%,#58341f 23%,#472816 78%,#2c180d 87%,#a77345 91%,#2c1a11);
+  box-shadow:0 -4px 9px #1108056e;
+}
+.my-sill span, .my-cap {
+  font-size:clamp(11px,1.9cqi,14px); letter-spacing:.16em; text-transform:uppercase;
+}
+.my-sill span {background:var(--oiled); color:#281a12; border:1px outset #bd9152; padding:2px 6%; box-shadow:0 2px 4px #0d0804}
+.my-shelf.my-complete .my-sill {animation:mySlide .95s ease-out both}
+@keyframes mySlide {to {transform:translateY(4px); box-shadow:0 -5px 5px #040201}}
+
+/* Telescope and the small watercolour study of the lake. */
+.my-atlas {display:grid; grid-template-columns:minmax(0,2.16fr) minmax(0,1fr); gap:3%; padding:3%; align-items:center}
+.my-sky {
+  background:
+    radial-gradient(ellipse at 48% 120%,#94637988,transparent 57%),
+    radial-gradient(ellipse at 20% 10%,#21556a88,transparent 48%),
+    linear-gradient(135deg,#071421,#132c42 72%,#16213b);
+  padding:9% 4% 5% 9%; border:1px solid #ac8554; border-radius:5px;
+  box-shadow:inset 0 0 30px #020810, 0 0 0 3px #101817,0 0 0 4px #ab865b80;
+}
+.my-scope {position:relative; display:grid; grid-template:repeat(4,1fr)/repeat(6,1fr); width:100%; aspect-ratio:1.35}
+.my-scope .my-grid {position:absolute; inset:0; width:100%; height:100%}
+.my-axis {position:absolute; display:flex; justify-content:space-around; color:#f4d99e; font-size:clamp(12px,2.15cqi,15px)}
+.my-horz {bottom:100%; width:100%}
+.my-vert {flex-direction:column; height:100%; right:102%}
+.my-ap .my-star {position:relative; display:grid; place-items:center; border-radius:45%; color:#e8f8ff}
+.my-star svg {width:clamp(26px,5.4cqi,38px); height:auto; filter:drop-shadow(0 0 4px #bbdffc88); transition:transform .15s}
+.my-star.my-from {color:#ffe6a2}
+.my-star:is(:hover,:focus-visible):enabled svg {transform:scale(1.23)}
+.my-star[aria-pressed=true] svg {color:#ffdc88; filter:drop-shadow(0 0 7px #ffcb60); transform:scale(1.14)}
+.my-draw {stroke-dasharray:1; animation:myTrace .35s ease-out both}
+@keyframes myTrace {from {stroke-dashoffset:1} to {stroke-dashoffset:0}}
+.my-complete .my-star[aria-pressed=true] svg {animation:myFlight 1.4s ease-out both}
+@keyframes myFlight {40% {transform:scale(1.55);filter:drop-shadow(0 0 12px #ffc24d)}}
+.my-study {display:flex; flex-flow:column; gap:1.9cqi; align-items:center}
+.my-sketch {
+  background:radial-gradient(ellipse,#f5e7c1,#dbbd8b); color:#47371f;
+  transform:rotate(2deg); width:99%; padding:7% 6%; border-radius:2px 5px 1px 4px;
+  box-shadow:inset 0 0 17px #84522667, 0 3px 6px #080b0899;
+  font-size:clamp(14px,2.8cqi,20px); font-style:italic;
+}
+.my-sketch small {font:clamp(10px,1.8cqi,13px) Georgia,serif; text-transform:uppercase; letter-spacing:.07em}
+.my-sketch .my-lake {margin:5% auto; color:#34454a}
+.my-counter {display:grid; justify-items:center; gap:6px; font-size:clamp(14px,2.6cqi,17px)}
+.my-counter button {
+  color:var(--gilt); padding:8px 12px; border:1px solid #b58b54; border-radius:4px; font-size:clamp(13px,2.5cqi,16px);
+  background:linear-gradient(#ebc0790a,#ffe29a10);
+}
+.my-counter button:disabled {opacity:.55}
+.my-counter button:hover:enabled {color:#ffe9a6; border-color:currentColor}
+
+/* The dial has rotating semantics, but the five targets never move under
+   a player's finger. Swapping placed items is also possible without dragging. */
+.my-chest {display:grid; grid-template-columns:53% 47%; padding:1%; align-items:center}
+.my-dial {position:relative; width:100%; aspect-ratio:1; color:#e5b66d; filter:drop-shadow(1px 5px 5px #030905aa)}
+.my-ap .my-slot {
+  position:absolute; width:22%; aspect-ratio:1; transform:translate(-50%,-50%); border-radius:50%;
+  border:2px solid #c39a5f; color:var(--gilt); display:grid; place-items:center;
+  background:radial-gradient(ellipse at 50% 110%,#2b3a31,#0a1312 72%); box-shadow:inset 0 4px 7px #000e,0 1px 1px #ffe7bbcc,0 -2px 2px #372113;
+  font-size:clamp(15px,3cqi,20px);
+}
+.my-slot .my-relic {width:82%; animation:mySeat .25s ease-out}
+@keyframes mySeat {from{opacity:.3;transform:scale(1.15)}}
+.my-case {padding:0 5% 0 2%; display:flex; flex-flow:column; align-items:center; gap:1.5cqi}
+.my-cap {color:#e9ca90}
+.my-tune {
+  display:grid; grid-template-columns:repeat(5,1fr); gap:2.5%; width:100%; padding:2.7% 4%;
+  border-radius:5px; color:#452b18; background:linear-gradient(#74471f,#c49255 8%,#f2d192 32%,#c09052 74%,#96612c 90%,#4a2815);
+  box-shadow:inset 0 0 0 2px #744620, 0 2px 4px #090b09;
+}
+.my-tune .my-symbol {filter:drop-shadow(0 1px 0 #ffe4a0)}
+.my-instruction {font-style:italic; color:#fae6be; line-height:1.35; font-size:clamp(14px,2.6cqi,18px)}
+.my-tray {width:100%; display:flex; justify-content:center; flex-wrap:wrap; gap:1.35cqi 5%}
+.my-ap .my-object {
+  position:relative; width:25%; aspect-ratio:1; border-radius:50%; padding:2%; display:grid; place-items:center;
+  border:1px solid #977647; box-shadow:inset 0 4px 6px #030a09a8;
+  background:linear-gradient(#121c19,#27342c);
+}
+.my-object span {
+  position:absolute; right:-9%; bottom:-6%; width:44%; aspect-ratio:1; padding:4%; border-radius:50%;
+  background:#ecd3a2; color:#462f1c; border:1px solid #8b653b;
+}
+.my-object.my-set .my-relic {opacity:.4}
+.my-object.my-set::before {
+  content:""; width:10%; height:20%; transform:rotate(45deg); border:solid #ffe3a1;
+  border-width:0 2px 2px 0; position:absolute; top:3%; left:7%;
+}
+.my-ap :is(.my-slot,.my-object):is(:hover,:focus-visible,[aria-pressed=true]) {
+  border-color:#ffe5ac; box-shadow:inset 0 0 15px #ffc77740,0 0 9px #deaf5a65;
+}
+.my-ap :is(.my-slot,.my-object)[aria-pressed=true] {outline:2px solid #fbd18b;outline-offset:2px}
+.my-object[aria-pressed=true] .my-relic {opacity:1}
+.my-fold {padding:3.5% 5%}
+.my-letter {margin:2.7% auto 0; width:min(100%,530px); filter:drop-shadow(0 3px 4px #0406069c)}
+.my-ap .my-paper {
+  display:block; position:relative; width:100%; min-height:clamp(75px,13cqi,85px); padding:22px 6% 22px 12%;
+  margin:0; text-align:left; color:#423017; overflow-wrap:anywhere;
+  background:
+    linear-gradient(90deg,transparent 7%,#97534477 7%,#97534477 7.25%,transparent 7.25%),
+    repeating-linear-gradient(72deg,#71471904 0 1px,transparent 1px 3px),
+    radial-gradient(ellipse,#f8edcf,#e4cea3 84%,#d9bb83);
+  font:italic clamp(16px,3.15cqi,21px)/1.4 Georgia,serif; box-shadow:inset 0 0 6px #84501f38;
+}
+.my-paper[aria-pressed=true], .my-ap .my-paper:focus-visible {
+  transform:translateX(2%); background-color:#ffda85;
+  box-shadow:inset 0 0 0 4px #73421d,inset 0 0 0 6px #ffbc68;
+}
+.my-ap .my-paper:enabled:hover {filter:brightness(1.05)}
+.my-complete .my-paper+.my-paper {margin-top:-18px}
+.my-complete .my-letter {animation:myMend 1.05s ease-in-out both}
+@keyframes myMend {from{filter:drop-shadow(0 1px 15px #f7cc7a)}}
+
+@container mystery (max-width:510px) {
+  .my-shelf {padding:4% 3.7% 0; height:clamp(245px,72cqi,326px)}
+  .my-volumes {padding-inline:1.4%; height:84%}
+  .my-foil {inset:16% 8% 42%; letter-spacing:0; font-size:clamp(10px,3.15cqi,14px)}
+  .my-cameo {width:83%}
+  .my-seal {width:61%; max-width:40px}
+  .my-sill {height:16%; margin-inline:-3.8%}
+  .my-tooling {width:73%; left:13%}
+  .my-atlas {padding:4%; grid-template-columns:1fr; gap:12px}
+  .my-sky {padding:7% 4% 4% 8%}
+  .my-scope {aspect-ratio:1.55}
+  .my-study {flex-flow:row; justify-content:space-evenly; gap:5%}
+  .my-sketch {width:48%; padding:1.5% 3%}
+  .my-sketch .my-lake {width:94%; margin:2% auto}
+  .my-counter button {padding:10px 14px}
+  .my-chest {grid-template-columns:1fr; padding:2.5% 3.5% 5%}
+  .my-dial {width:min(82%,250px); margin:auto}
+  .my-case {padding:0; gap:2.2cqi}
+  .my-cap {display:none}
+  .my-tune {width:min(75%,230px); padding:1.5% 3%}
+  .my-tray {flex-wrap:nowrap; gap:3%}
+  .my-ap .my-object {width:17%; padding:1%}
+  .my-object span {width:46%}
+  .my-letter {margin-top:5%}
+  .my-ap .my-paper {padding-top:18px; padding-bottom:18px}
+}
+@media (prefers-reduced-motion:reduce) {
+  .my-ap *, .my-ap *::before, .my-ap *::after {animation:none!important; transition:none!important}
+}

@@ -1,0 +1,75 @@
+// Verify populated personal fields without saving a real name or date in a release.
+const {chromium}=require('playwright')
+const {checkpoints}=require('./desktop.cjs')
+const {once}=require('node:events')
+const assert=require('node:assert/strict')
+const fs=require('node:fs/promises')
+const path=require('node:path')
+const root=path.resolve(__dirname,'..')
+const out=path.resolve(process.env.QA_DIR||'qa','custom')
+async function run(){
+  const {serve}=await import('../serve.mjs')
+  const old=await checkpoints()
+  const server=serve(root,0)
+  let browser
+  try{
+    if(!server.listening)await once(server,'listening')
+    await fs.mkdir(out,{recursive:true})
+    browser=await chromium.launch({headless:true,channel:process.env.BROWSER_CHANNEL||(process.platform==='win32'?'msedge':undefined)})
+    const page=await browser.newPage({viewport:{width:1366,height:768}})
+    page.setDefaultTimeout(8000)
+    const errors=[]
+    page.on('pageerror',e=>errors.push(e.message))
+    await page.route('**/personalise.js',async route=>{
+      const source=await fs.readFile(path.join(root,'personalise.js'),'utf8')
+      const body=source.replace(/recipient: [^\n]+/,'recipient: "Passenger Sample",')
+        .replace(/sender: [^\n]+/,'sender: "Sender Sample",')
+        .replace(/birthdayDate: [^\n]+/,'birthdayDate: "Day and Month",')
+        .replace(/birthdayAge: [^\n]+/,'birthdayAge: "XX",')
+        .replace(/photos: [^\n]+/,'photos: [{file:"assets/scene-0.webp",caption:"Photograph test"}],')
+      await route.fulfill({contentType:'text/javascript; charset=utf-8',body})
+    })
+    await page.addInitScript(({key,platform})=>localStorage.setItem(key,platform),old)
+    const loc=sel=>page.locator(sel)
+    const click=id=>loc('[data-act="'+id+'"]:visible').last().click()
+    await page.goto('http://127.0.0.1:'+server.address().port+'/')
+    await loc('.titleScreen').waitFor()
+    assert.doesNotMatch(await loc('body').innerText(),/Happy Birthday|Day and Month|Age XX/)
+    const sample=async()=>page.evaluate(()=>new Promise(resolve=>{
+      let start=0,frames=0
+      const tick=time=>{
+        if(!start)start=time
+        if(time-start<1800){frames++;requestAnimationFrame(tick)}
+        else resolve(+(1000*frames/(time-start)).toFixed(1))
+      }
+      requestAnimationFrame(tick)
+    }))
+    await page.waitForTimeout(1500)
+    console.log('Headless requestAnimationFrame callbacks per second, title',await sample())
+    await click('continue')
+    assert.equal(await loc('.station span').textContent(),'Day and Month')
+    assert.equal(await loc('.envelopeGreeting').isVisible(),false)
+    await loc('.marker.mail').hover()
+    await loc('.envelopeGreeting').waitFor()
+    assert.equal(await loc('.envelopeGreeting').textContent(),'Happy Birthday, Passenger Sample.')
+    await page.screenshot({path:path.join(out,'station.png'),animations:'disabled'})
+    await click('letter')
+    assert.equal(await loc('.letterBody p').first().textContent(),'Dear Passenger Sample,')
+    assert.ok((await loc('.signature').textContent()).includes('Sender Sample'))
+    assert.match(await loc('.letter .eyebrow').textContent(),/Age XX/)
+    await click('photo:0')
+    await loc('.photograph').evaluate(img=>img.decode())
+    assert.equal(await loc('.photograph').getAttribute('alt'),'Photograph test')
+    await click('close')
+    const [download]=await Promise.all([page.waitForEvent('download'),click('souvenir')])
+    await download.saveAs(path.join(out,'ticket.png'))
+    assert.equal(download.suggestedFilename(),'The-Midnight-Express-Birthday-Keepsake.png')
+    await click('close')
+    await click('revisit')
+    await page.waitForTimeout(1000)
+    console.log('Headless requestAnimationFrame callbacks per second, final carriage',await sample())
+    assert.deepEqual(errors,[])
+    console.log('Personalised greeting, age, date, photograph, signature, ticket and pre-update save passed.')
+  }finally{await browser?.close();server.close()}
+}
+run().catch(e=>{console.error(e);process.exitCode=1})

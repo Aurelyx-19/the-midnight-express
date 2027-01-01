@@ -1,0 +1,14 @@
+{
+  "name": "last-train-2026",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "start": "node serve.mjs",
+    "build": "node build.mjs",
+    "test": "node --test tests/*.test.js",
+    "e2e": "node tests/playthrough.cjs"
+  },
+  "engines": { "node": ">=22" },
+  "devDependencies": { "playwright": "^1.50.0" }
+}
